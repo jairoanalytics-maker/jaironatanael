@@ -714,9 +714,9 @@ $('#dlgx').addEventListener('click',close);dlg.addEventListener('click',e=>{if(e
 const porHash=()=>{const k=decodeURIComponent(location.hash.slice(1));if(D[k]){const sp=document.getElementById('projetos');if(sp)sp.scrollIntoView();setTimeout(()=>openDash(k),400)}};
 porHash();addEventListener('hashchange',porHash);
 // veio do perfil no GitHub pelo link direto? fechar volta para lá
-const PERFIL='https://github.com/jairoanalytics-maker';
+const PERFIL='https://github.com/jairoanalytics-maker#user-content-dashboards';
 const doPerfil=/^#(vendas|estoque|qualidade|manutencao|marco)$/.test(location.hash)||/github\.com/.test(document.referrer);
-const voltar=()=>{if(/github\.com/.test(document.referrer)&&history.length>1)history.back();else location.href=PERFIL};
+const voltar=()=>{if(history.length>1)history.back();else location.href=PERFIL};
 if(doPerfil){
   const h=dlg.querySelector('.dlg-h'),b=document.createElement('button');
   b.type='button';b.textContent='← Voltar ao perfil';
