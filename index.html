@@ -710,6 +710,9 @@ function openDash(k){$('#dlgt').textContent='Dashboard de '+D[k].title;if(cur)cu
   if(typeof dlg.showModal==='function'){dlg.showModal()}else{dlg.setAttribute('open','')}requestAnimationFrame(()=>{cur=Dash(dv,k,{live:true,start:2})})}
 const close=()=>{if(cur){cur.destroy();cur=null}dlg.open&&dlg.close()};
 $('#dlgx').addEventListener('click',close);dlg.addEventListener('click',e=>{if(e.target===dlg)close()});dlg.addEventListener('close',()=>{if(cur){cur.destroy();cur=null}});
+// link direto: #vendas, #estoque, #qualidade ou #manutencao abre o dashboard em tela cheia
+const porHash=()=>{const k=decodeURIComponent(location.hash.slice(1));if(D[k]){const sp=document.getElementById('projetos');if(sp)sp.scrollIntoView();setTimeout(()=>openDash(k),400)}};
+porHash();addEventListener('hashchange',porHash);
 }
 </script>
 
